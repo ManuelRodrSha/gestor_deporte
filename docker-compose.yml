@@ -1,0 +1,20 @@
+services:
+  bot-habitos:
+    image: node:24-alpine
+    container_name: bot-habitos
+    restart: unless-stopped
+    init: true
+    working_dir: /app
+    command: node servidor.mjs
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?Pon tu token en el archivo .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6.1-terra}
+      CORREO: ${CORREO:-}
+      CORREO_CLAVE: ${CORREO_CLAVE:-}
+      CORREO_SERVIDOR: ${CORREO_SERVIDOR:-smtp.gmail.com}
+    volumes:
+      - ./servidor.mjs:/app/servidor.mjs:ro
+      - ./bot.mjs:/app/bot.mjs:ro
+      - ./extras.mjs:/app/extras.mjs:ro
+      - ./datos:/datos
